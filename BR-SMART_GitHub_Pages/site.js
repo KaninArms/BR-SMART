@@ -1,0 +1,7 @@
+
+const icons={home:'M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9',money:'M3 8h17v13H3a1 1 0 0 1-1-1V7q0-2 2-2l13-3v6M21 12h-5a2.5 2.5 0 0 0 0 5h5z',help:'M21 11a9 9 0 0 1-12 8.5L3 22l1.5-6A9 9 0 1 1 21 11M9 8a3 3 0 1 1 4 3q-1 .4-1 2M12 16h.01',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',file:'M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h6',menu:'M2 5h20M2 12h20M2 19h20',globe:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19M3 12h18M5 6q7 4 14 0M5 18q7-4 14 0',people:'M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0M6.5 21v-1a5.5 5.5 0 0 1 11 0v1zM6 8a2.5 2.5 0 1 0 0 5m12-5a2.5 2.5 0 1 1 0 5M5 15q-4 0-4 5h2m16-5q4 0 4 5h-2M12 1v3M6 3l1.5 2M18 3l-1.5 2',laptop:'M3 17V5h11m7 6v6M1 17h22l-2 3H3zM18 1q0 5 5 5-5 0-5 5 0-5-5-5 5 0 5-5M7 14l3-4 3 4m-5-1h4m3-3v4',cap:'M1 9l11-6 11 6-11 6zM5 11v6q7 6 14 0v-6M22 10v7m0 0-1 3h2z'}
+document.querySelectorAll('[data-icon]').forEach(el=>el.outerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[el.dataset.icon]+'"/></svg>')
+const menu=document.querySelector('#menu'),nav=document.querySelector('nav')
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+document.onclick=e=>toggle(menu.contains(e.target)&&!nav.classList.contains('open'))
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
